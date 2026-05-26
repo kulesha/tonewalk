@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FAF8F3;
+  --ink: #1A1612;
+  --ink-muted: #4A3F35;
+  --ink-faint: #8A7D70;
+  --amber: #C8873A;
+  --amber-light: #E8A855;
+  --amber-pale: #F5E5C8;
+  --groove: #2C2420;
+  --groove-mid: #3D332C;
+  --vinyl-dark: #0D0A08;
+  --border: rgba(26,22,18,0.12);
+  --border-strong: rgba(26,22,18,0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.font-display { font-family: 'Playfair Display', serif; }
+.font-mono-custom { font-family: 'DM Mono', monospace; }
+
+.vinyl-groove-rings::before,
+.vinyl-groove-rings::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+.vinyl-groove-rings::before { inset: 12px; }
+.vinyl-groove-rings::after { inset: 26px; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.3s ease forwards; }
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-in { animation: modal-in 0.22s ease forwards; }
